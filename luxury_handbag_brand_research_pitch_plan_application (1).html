@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Modern Atelier | Independent Luxury Handbag House Strategy & Pitch Deck</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        atelier: {
+                            bg: '#FDFBF7',
+                            card: '#FFFFFF',
+                            cardAlt: '#F7F3ED',
+                            border: '#E8E1D7',
+                            primary: '#2C221E',     /* Deep Espresso */
+                            accent: '#A65B32',      /* Warm Cognac */
+                            gold: '#C5A059',        /* Champagne Gold */
+                            sand: '#EFE8DC',        /* Sand Dune Ivory */
+                            textMuted: '#6B5E57'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Georgia', 'Cambria', 'Times New Roman', 'serif'],
+                        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F7F3ED;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-atelier-bg text-atelier-primary font-sans antialiased selection:bg-atelier-gold selection:text-white">
+
+    <!-- Chosen Palette: Warm Neutral Luxury - Ivory Cream (#FDFBF7), Deep Espresso (#2C221E), Warm Cognac (#A65B32), Champagne Gold (#C5A059), and Sand Dune (#EFE8DC). -->
+
+    <!-- Application Structure Plan: The SPA is structured into 7 core strategic modules accessible via a sticky top navigation and quick-jump hero section. Module 1: Investor Thesis & Executive Dashboard provides immediate high-impact KPIs and market opportunity context (TAM/SAM/SOM). Module 2: Market Universe & Macro Analysis features interactive multi-axis Chart.js visualizations for global vs. Indian market trajectory. Module 3: Brand Concept & Aesthetics houses interactive Concept, Theme, and Mood boards with swatch palettes and persona mapping. Module 4: Product Sub-Segment Matrix presents the 4 visual bag categories with interactive detail modals and specs. Module 5: Competitor & Pricing Engine compares global luxury vs Indian brand benchmarks with a dynamic COGS/Margin calculator. Module 6: Supply Chain & Regional Clusters maps India's tannery, cane craft, and hardware clusters with ESG certification tags. Module 7: Financial Pro Forma & Investor Pitch Deck includes 5-year interactive financial charts, capital allocation breakdown, 14-slide deck slide explorer, and 3-phase execution roadmap. This structure optimizes information flow for investment committee evaluation, combining high-level investment metrics with deep operational granularity. -->
+
+    <!-- Visualization & Content Choices: 1. TAM/SAM/SOM Breakdown -> Dynamic interactive proportion cards & stacked breakdown -> JS toggle -> Clarity of addressable market. 2. Market Trajectory -> Dual-axis combined line/bar chart -> Chart.js -> Illustrates global luxury vs. India market growth rates (CAGR). 3. Product Sub-Segment Taxonomy -> Filterable card grid with modal view -> Vanilla JS -> Enables side-by-side exploration of sub-segments A-D with prices and features. 4. Competitor Price Positioning -> Horizontal bar chart & comparative matrix -> Chart.js -> Highlights clear white-space gap between domestic brands (Hidesign/Nappa Dori) and European houses (Prada/Loewe). 5. Financial Pro Forma -> Multi-line trend chart (Revenue vs EBITDA) & Capital Allocation Donut -> Chart.js -> Demonstrates unit economics scaling from Y1 to Y5 with $5M allocation. 6. 14-Slide Deck & Execution Roadmap -> Interactive accordion/carousel and vertical milestone timeline -> Structured HTML/Tailwind -> Streamlines top-management deck review without SVG dependencies. -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-atelier-bg/95 backdrop-blur-md border-b border-atelier-border shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center space-x-3">
+                    <span class="text-2xl text-atelier-gold font-serif">✦</span>
+                    <div>
+                        <span class="text-xl md:text-2xl font-serif tracking-widest font-bold uppercase text-atelier-primary block leading-none">MAISON ATELIER</span>
+                        <span class="text-[10px] tracking-widest uppercase text-atelier-accent font-semibold">Independent Indian Luxury House</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex space-x-1 xl:space-x-2 text-xs font-medium uppercase tracking-wider">
+                    <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn px-3 py-2 rounded-md transition-all text-atelier-accent font-bold border-b-2 border-atelier-accent">Overview</button>
+                    <button onclick="switchTab('market')" id="nav-market" class="nav-btn px-3 py-2 rounded-md transition-all text-atelier-textMuted hover:text-atelier-primary">Market Data</button>
+                    <button onclick="switchTab('concept')" id="nav-concept" class="nav-btn px-3 py-2 rounded-md transition-all text-atelier-textMuted hover:text-atelier-primary">Brand & Themes</button>
+                    <button onclick="switchTab('products')" id="nav-products" class="nav-btn px-3 py-2 rounded-md transition-all text-atelier-textMuted hover:text-atelier-primary">Product Matrix</button>
+                    <button onclick="switchTab('pricing')" id="nav-pricing" class="nav-btn px-3 py-2 rounded-md transition-all text-atelier-textMuted hover:text-atelier-primary">Pricing & Economics</button>
+                    <button onclick="switchTab('supplychain')" id="nav-supplychain" class="nav-btn px-3 py-2 rounded-md transition-all text-atelier-textMuted hover:text-atelier-primary">Supply Chain</button>
+                    <button onclick="switchTab('financials')" id="nav-financials" class="nav-btn px-3 py-2 rounded-md transition-all text-atelier-textMuted hover:text-atelier-primary">Pitch Deck & Financials</button>
+                </nav>
+
+                <div class="flex items-center space-x-2">
+                    <span class="hidden sm:inline-block px-3 py-1 rounded-full text-xs font-semibold bg-atelier-gold/15 text-atelier-primary border border-atelier-gold/30">
+                        Target Round: $5.0M Raise
+                    </span>
+                    <button onclick="switchTab('financials')" class="bg-atelier-primary text-atelier-bg px-4 py-2 rounded-sm text-xs font-semibold tracking-wider uppercase hover:bg-atelier-accent transition-colors shadow-sm">
+                        View Pitch Deck
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation Menu Dropdown -->
+            <div class="lg:hidden py-2 border-t border-atelier-border overflow-x-auto whitespace-nowrap flex space-x-2 text-xs uppercase tracking-wider custom-scrollbar">
+                <button onclick="switchTab('overview')" class="px-3 py-1.5 rounded-sm bg-atelier-sand text-atelier-primary font-bold">Overview</button>
+                <button onclick="switchTab('market')" class="px-3 py-1.5 rounded-sm bg-white text-atelier-primary">Market</button>
+                <button onclick="switchTab('concept')" class="px-3 py-1.5 rounded-sm bg-white text-atelier-primary">Brand</button>
+                <button onclick="switchTab('products')" class="px-3 py-1.5 rounded-sm bg-white text-atelier-primary">Products</button>
+                <button onclick="switchTab('pricing')" class="px-3 py-1.5 rounded-sm bg-white text-atelier-primary">Pricing</button>
+                <button onclick="switchTab('supplychain')" class="px-3 py-1.5 rounded-sm bg-white text-atelier-primary">Supply Chain</button>
+                <button onclick="switchTab('financials')" class="px-3 py-1.5 rounded-sm bg-white text-atelier-primary">Pitch Deck</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ========================================== -->
+        <!-- SECTION 1: OVERVIEW & EXECUTIVE DASHBOARD -->
+        <!-- ========================================== -->
+        <section id="tab-overview" class="tab-content block space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative bg-atelier-primary text-atelier-bg rounded-lg p-8 sm:p-12 overflow-hidden shadow-xl border border-atelier-primary">
+                <div class="absolute -right-12 -bottom-12 w-96 h-96 rounded-full bg-atelier-accent/10 pointer-events-none blur-3xl"></div>
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-atelier-gold/20 text-atelier-gold text-xs font-semibold uppercase tracking-widest border border-atelier-gold/30">
+                        <span>✦</span> <span>Business Proposal & Investment Strategy</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-serif font-light leading-tight tracking-wide">
+                        India’s First Export-Ready <span class="italic text-atelier-gold font-normal">Independent Luxury</span> Handbag House
+                    </h1>
+                    <p class="text-atelier-sand text-sm sm:text-base leading-relaxed font-light">
+                        A strategic initiative to capture the global $35.8B luxury handbag market and the burgeoning 32M+ NRI diaspora by positioning artisanal cane-leather hybrid bags as the "Indian Prada"—combining European luxury specifications with domestic cost advantages.
+                    </p>
+                    <div class="pt-4 flex flex-wrap gap-4 text-xs font-semibold tracking-wider uppercase">
+                        <button onclick="switchTab('concept')" class="bg-atelier-gold text-atelier-primary px-6 py-3 rounded-sm hover:bg-white transition-colors">
+                            Explore Concept Boards
+                        </button>
+                        <button onclick="switchTab('products')" class="bg-transparent border border-atelier-sand text-atelier-sand px-6 py-3 rounded-sm hover:bg-atelier-sand hover:text-atelier-primary transition-colors">
+                            View Product Matrix
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intro Explanatory Paragraph -->
+            <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm space-y-3">
+                <h2 class="text-xl font-serif font-bold text-atelier-primary flex items-center space-x-2">
+                    <span class="text-atelier-accent">❖</span>
+                    <span>Executive Summary & Strategic Context</span>
+                </h2>
+                <p class="text-sm text-atelier-textMuted leading-relaxed">
+                    This interactive application synthesizes comprehensive market research, operational footprint analysis, product architecture, unit economics, and pro forma financial modeling for launching an independent, export-oriented luxury handbag brand originating from India. Operating at the intersection of high craft and structural luxury design, the brand targets high-net-worth NRIs, affluent urban domestic professionals, and international luxury buyers seeking understated, "quiet luxury" alternatives to mainstream logocentric brands.
+                </p>
+            </div>
+
+            <!-- Key Investment Metrics Strip -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-atelier-card p-5 rounded-lg border border-atelier-border hover:border-atelier-gold transition-all shadow-sm">
+                    <div class="text-xs uppercase font-semibold text-atelier-textMuted tracking-wider">Global Luxury Handbags</div>
+                    <div class="text-2xl sm:text-3xl font-serif font-bold text-atelier-primary mt-1">$35.8B</div>
+                    <div class="text-xs text-atelier-accent mt-1">Expanding to $60.4B by 2034</div>
+                </div>
+                <div class="bg-atelier-card p-5 rounded-lg border border-atelier-border hover:border-atelier-gold transition-all shadow-sm">
+                    <div class="text-xs uppercase font-semibold text-atelier-textMuted tracking-wider">Target SOM (Year 5)</div>
+                    <div class="text-2xl sm:text-3xl font-serif font-bold text-atelier-accent mt-1">$50.0M</div>
+                    <div class="text-xs text-atelier-textMuted mt-1">₹415 Cr Net Revenue</div>
+                </div>
+                <div class="bg-atelier-card p-5 rounded-lg border border-atelier-border hover:border-atelier-gold transition-all shadow-sm">
+                    <div class="text-xs uppercase font-semibold text-atelier-textMuted tracking-wider">Target Gross Margin</div>
+                    <div class="text-2xl sm:text-3xl font-serif font-bold text-atelier-gold mt-1">72.0%</div>
+                    <div class="text-xs text-atelier-textMuted mt-1">Driven by Tamil Nadu LWG Tanneries</div>
+                </div>
+                <div class="bg-atelier-card p-5 rounded-lg border border-atelier-border hover:border-atelier-gold transition-all shadow-sm">
+                    <div class="text-xs uppercase font-semibold text-atelier-textMuted tracking-wider">Target EBITDA (Year 5)</div>
+                    <div class="text-2xl sm:text-3xl font-serif font-bold text-atelier-primary mt-1">36.0%</div>
+                    <div class="text-xs text-atelier-accent mt-1">₹149.4 Cr Net Profit</div>
+                </div>
+            </div>
+
+            <!-- Market Sizing TAM / SAM / SOM Breakdown -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-widest text-atelier-accent">TAM</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] bg-atelier-sand font-semibold">Global Scale</span>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-atelier-primary mt-2">$35.83 Billion</h3>
+                        <p class="text-xs text-atelier-textMuted mt-2 leading-relaxed">
+                            Total Global Luxury Handbag Market (2025 baseline). Represents total consumer spend across premium leather, woven, and fashion hard-goods.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-atelier-border flex justify-between text-xs font-medium">
+                        <span class="text-atelier-textMuted">Forecast 2034:</span>
+                        <span class="text-atelier-primary font-bold">$60.42B (5.98% CAGR)</span>
+                    </div>
+                </div>
+
+                <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm flex flex-col justify-between border-l-4 border-l-atelier-gold">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-widest text-atelier-gold">SAM</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] bg-atelier-gold/15 text-atelier-primary font-semibold">Addressable Universe</span>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-atelier-primary mt-2">$3.20 Billion</h3>
+                        <p class="text-xs text-atelier-textMuted mt-2 leading-relaxed">
+                            Global Market for Artisanal-Structured, Woven Cane & Leather Hybrid Bags across NRI Hubs (GCC, NA, EU) & Indian Metros.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-atelier-border flex justify-between text-xs font-medium">
+                        <span class="text-atelier-textMuted">India Luxury Share:</span>
+                        <span class="text-atelier-primary font-bold">$1.73B / ₹14,400 Cr</span>
+                    </div>
+                </div>
+
+                <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm flex flex-col justify-between border-l-4 border-l-atelier-accent">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-widest text-atelier-accent">SOM</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] bg-atelier-accent/10 text-atelier-accent font-semibold">5-Year Target</span>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-atelier-accent mt-2">$50.00 Million</h3>
+                        <p class="text-xs text-atelier-textMuted mt-2 leading-relaxed">
+                            Realistic 5-year capture (₹415 Crores Net Revenue) via D2C native app engine and selective international EBO flagships.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-atelier-border flex justify-between text-xs font-medium">
+                        <span class="text-atelier-textMuted">Target Gross Margin:</span>
+                        <span class="text-atelier-primary font-bold">72.0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case Study / Benchmark Card: House of Rare (Rare Rabbit) -->
+            <div class="bg-atelier-cardAlt p-6 rounded-lg border border-atelier-border shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-atelier-primary text-white">Domestic Valuation Benchmark</span>
+                            <span class="text-xs text-atelier-accent font-semibold">The House of Rare Validation</span>
+                        </div>
+                        <h3 class="text-lg font-serif font-bold text-atelier-primary">
+                            Proving Domestic Pricing Power & Premium Margin Scalability
+                        </h3>
+                        <p class="text-xs text-atelier-textMuted leading-relaxed">
+                            The House of Rare (Rare Rabbit) scaled operating revenues from ₹376 Cr (FY23) to ₹637 Cr (FY24)—a <strong class="text-atelier-primary">69.4% YoY growth rate</strong>—while maintaining an <strong class="text-atelier-primary">EBITDA margin of 19.0%</strong> and a <strong class="text-atelier-primary">ROCE of 52.15%</strong>. By maintaining strict zero-discount pricing and European design rigor, Rare Rabbit proved Indian consumers willingly pay premium prices for domestic craftsmanship.
+                        </p>
+                    </div>
+                    <div class="bg-white p-4 rounded border border-atelier-border flex flex-col justify-center min-w-[200px] text-center space-y-1">
+                        <div class="text-xs uppercase text-atelier-textMuted font-medium">Rare Rabbit FY24 ROCE</div>
+                        <div class="text-3xl font-serif font-bold text-atelier-accent">52.15%</div>
+                        <div class="text-[10px] text-atelier-textMuted">No Deep Discounting Strategy</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 2: MARKET DATA & MACRO DYNAMICS    -->
+        <!-- ========================================== -->
+        <section id="tab-market" class="tab-content hidden space-y-8">
+            <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm space-y-3">
+                <h2 class="text-2xl font-serif font-bold text-atelier-primary flex items-center space-x-2">
+                    <span class="text-atelier-gold">✦</span>
+                    <span>Macro Industry Universe & Sub-Segment Sizing</span>
+                </h2>
+                <p class="text-sm text-atelier-textMuted leading-relaxed">
+                    This section analyzes global and domestic Indian handbag market dynamics. Asia-Pacific represents the fastest-growing geographical region globally (7.30% CAGR), while domestic Indian luxury spending is fueled by expanding disposable income among urban working women and a 32M+ affluent NRI diaspora.
+                </p>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Chart 1: Global vs India Growth -->
+                <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-serif font-bold text-atelier-primary">Market Expansion Forecast (2025–2034)</h3>
+                            <span class="text-xs text-atelier-accent font-semibold">USD Billions</span>
+                        </div>
+                        <p class="text-xs text-atelier-textMuted mb-4">
+                            Comparing global luxury handbag trajectory against the domestic Indian luxury handbag growth curve.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="chartMarketTrajectory"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-atelier-border text-xs text-atelier-textMuted flex justify-between">
+                        <span>Global Luxury CAGR: <strong>5.98%</strong></span>
+                        <span>India Luxury CAGR: <strong>6.21%</strong></span>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Regional Revenue Share -->
+                <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-serif font-bold text-atelier-primary">Global Luxury Handbag Revenue by Region (2025)</h3>
+                            <span class="text-xs text-atelier-gold font-semibold">% Volume Share</span>
+                        </div>
+                        <p class="text-xs text-atelier-textMuted mb-4">
+                            Asia-Pacific commands 38.5% of total global market volume, driving primary growth for modern luxury brands.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="chartRegionalShare"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-atelier-border text-xs text-atelier-textMuted flex justify-between">
+                        <span>Europe: <strong>34.2%</strong> ($21.1B)</span>
+                        <span>Asia-Pacific Volume: <strong>38.5%</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Snapshot Table -->
+            <div class="bg-atelier-card rounded-lg border border-atelier-border shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-atelier-border">
+                    <h3 class="text-lg font-serif font-bold text-atelier-primary">Global & Indian Market Snapshot (2025 – 2034)</h3>
+                    <p class="text-xs text-atelier-textMuted mt-1">Quantitative market sizing across primary, secondary, and sub-segment categories.</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-atelier-primary">
+                        <thead class="bg-atelier-sand/60 font-semibold uppercase text-atelier-primary tracking-wider border-b border-atelier-border">
+                            <tr>
+                                <th class="p-4">Market Segment Metric</th>
+                                <th class="p-4">Baseline (2025)</th>
+                                <th class="p-4">Forecast (2033–2034)</th>
+                                <th class="p-4">Projected CAGR</th>
+                                <th class="p-4">Dominant Region / Axis</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-atelier-border">
+                            <tr class="hover:bg-atelier-cardAlt/50 transition-colors">
+                                <td class="p-4 font-semibold">Total Global Handbag Market</td>
+                                <td class="p-4">$64.41B – $86.90B</td>
+                                <td class="p-4">$114.07B – $146.00B</td>
+                                <td class="p-4 text-atelier-accent font-bold">5.50% – 7.24%</td>
+                                <td class="p-4">Asia-Pacific</td>
+                            </tr>
+                            <tr class="hover:bg-atelier-cardAlt/50 transition-colors">
+                                <td class="p-4 font-semibold">Global Luxury Handbag Market</td>
+                                <td class="p-4">$35.83B</td>
+                                <td class="p-4">$60.42B</td>
+                                <td class="p-4 text-atelier-accent font-bold">5.98%</td>
+                                <td class="p-4">Europe / NA / APAC</td>
+                            </tr>
+                            <tr class="hover:bg-atelier-cardAlt/50 transition-colors">
+                                <td class="p-4 font-semibold">India Luxury Handbag Market</td>
+                                <td class="p-4">$1.73B (₹14,400 Cr)</td>
+                                <td class="p-4">$3.00B (₹24,900 Cr)</td>
+                                <td class="p-4 text-atelier-accent font-bold">6.21%</td>
+                                <td class="p-4">Urban Tier 1 Metros</td>
+                            </tr>
+                            <tr class="hover:bg-atelier-cardAlt/50 transition-colors">
+                                <td class="p-4 font-semibold">India Sling & Crossbody Segment</td>
+                                <td class="p-4">$1.20B Total Bags</td>
+                                <td class="p-4">$2.10B Total Bags</td>
+                                <td class="p-4 text-atelier-accent font-bold">5.40% (Slings)</td>
+                                <td class="p-4">Tier 1 & Tier 2 Metros</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 3: BRAND CONCEPT, THEME & MOOD     -->
+        <!-- ========================================== -->
+        <section id="tab-concept" class="tab-content hidden space-y-8">
+            <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm space-y-3">
+                <h2 class="text-2xl font-serif font-bold text-atelier-primary flex items-center space-x-2">
+                    <span class="text-atelier-accent">❖</span>
+                    <span>Brand Pitch Concept Boards (Slides 1 – 4 Framework)</span>
+                </h2>
+                <p class="text-sm text-atelier-textMuted leading-relaxed">
+                    The core aesthetic is grounded in "Organic Architectural Geometry"—fusing rigid full-grain leather framing with hand-loomed cane lattice and Madagascar raffia. It delivers a refined "quiet luxury" aesthetic aimed at global cosmopolitans.
+                </p>
+            </div>
+
+            <!-- Concept Boards Sub-Tabs -->
+            <div class="flex flex-wrap gap-2 border-b border-atelier-border pb-4">
+                <button onclick="switchConceptBoard('slide1')" id="board-btn-slide1" class="board-tab-btn px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider bg-atelier-primary text-white">
+                    Slide 1: Brand Concept
+                </button>
+                <button onclick="switchConceptBoard('slide2')" id="board-btn-slide2" class="board-tab-btn px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider bg-white text-atelier-primary border border-atelier-border">
+                    Slide 2: Theme Board
+                </button>
+                <button onclick="switchConceptBoard('slide3')" id="board-btn-slide3" class="board-tab-btn px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider bg-white text-atelier-primary border border-atelier-border">
+                    Slide 3: Mood & Persona
+                </button>
+                <button onclick="switchConceptBoard('slide4')" id="board-btn-slide4" class="board-tab-btn px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider bg-white text-atelier-primary border border-atelier-border">
+                    Slide 4: Portfolio Architecture
+                </button>
+            </div>
+
+            <!-- Board Content Panes -->
+            <div id="board-slide1" class="board-pane block space-y-6">
+                <div class="bg-atelier-card p-8 rounded-lg border border-atelier-border shadow-sm">
+                    <div class="max-w-3xl space-y-4">
+                        <span class="text-xs font-bold uppercase text-atelier-gold tracking-widest">Brand Positioning Narrative</span>
+                        <h3 class="text-2xl font-serif font-bold text-atelier-primary">"The Modern Atelier" — Ancient Craft, Architectural Rigor</h3>
+                        <p class="text-sm text-atelier-textMuted leading-relaxed">
+                            Rather than marketing traditional ethnic craft, "The Modern Atelier" frames Indian handloom and leatherwork through clean, structural European forms. Competing directly with contemporary global houses like Polène, Jacquemus, and Loewe, the brand offers European-grade hardware and full-grain calfskin framed around precision-woven rattan cane lattice.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                            <div class="p-4 bg-atelier-cardAlt rounded border border-atelier-border text-center">
+                                <div class="text-xs font-bold uppercase text-atelier-primary">Zero Loud Logos</div>
+                                <div class="text-[11px] text-atelier-textMuted mt-1">Understated signature gold turn-locks & structural silhouette recognition</div>
+                            </div>
+                            <div class="p-4 bg-atelier-cardAlt rounded border border-atelier-border text-center">
+                                <div class="text-xs font-bold uppercase text-atelier-primary">Material Contrast</div>
+                                <div class="text-[11px] text-atelier-textMuted mt-1">Warm hand-loomed cane balanced by cool, structured bovine calfskin</div>
+                            </div>
+                            <div class="p-4 bg-atelier-cardAlt rounded border border-atelier-border text-center">
+                                <div class="text-xs font-bold uppercase text-atelier-primary">Global NRI Resonance</div>
+                                <div class="text-[11px] text-atelier-textMuted mt-1">Connecting heritage roots with international cosmopolitan lifestyle</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="board-slide2" class="board-pane hidden space-y-6">
+                <div class="bg-atelier-card p-8 rounded-lg border border-atelier-border shadow-sm space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-atelier-accent tracking-widest">Material & Texture Architecture</span>
+                        <h3 class="text-2xl font-serif font-bold text-atelier-primary mt-1">Theme: Organic Architectural Geometry</h3>
+                        <p class="text-sm text-atelier-textMuted mt-2">
+                            A tactile, harmonious combination of natural earth tones, structured hides, micro-woven fibers, and custom lacquered brass hardware.
+                        </p>
+                    </div>
+
+                    <!-- Color Swatches Grid -->
+                    <div class="space-y-3">
+                        <h4 class="text-xs font-bold uppercase text-atelier-primary tracking-wider">Primary Color Architecture</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                            <div class="p-3 rounded border border-atelier-border space-y-2 bg-[#A65B32] text-white">
+                                <div class="text-xs font-bold">Warm Cognac</div>
+                                <div class="text-[10px] opacity-80">Full-Grain Harness</div>
+                            </div>
+                            <div class="p-3 rounded border border-atelier-border space-y-2 bg-[#2C221E] text-white">
+                                <div class="text-xs font-bold">Espresso Brown</div>
+                                <div class="text-[10px] opacity-80">Burnished Trims</div>
+                            </div>
+                            <div class="p-3 rounded border border-atelier-border space-y-2 bg-[#EFE8DC] text-atelier-primary">
+                                <div class="text-xs font-bold">Sand Dune Ivory</div>
+                                <div class="text-[10px] text-atelier-textMuted">Micro-Cane Weave</div>
+                            </div>
+                            <div class="p-3 rounded border border-atelier-border space-y-2 bg-[#FAF6F0] text-atelier-primary">
+                                <div class="text-xs font-bold">Terrazzo Cream</div>
+                                <div class="text-[10px] text-atelier-textMuted">Linen Interior Pouch</div>
+                            </div>
+                            <div class="p-3 rounded border border-atelier-border space-y-2 bg-[#C5A059] text-white">
+                                <div class="text-xs font-bold">Champagne Gold</div>
+                                <div class="text-[10px] opacity-90">24K Plated Lock</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="board-slide3" class="board-pane hidden space-y-6">
+                <div class="bg-atelier-card p-8 rounded-lg border border-atelier-border shadow-sm space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-atelier-gold tracking-widest">Lifestyle & Demographic Matrix</span>
+                        <h3 class="text-2xl font-serif font-bold text-atelier-primary mt-1">Mood: "The Riviera Meets Lutyens’ Estate"</h3>
+                        <p class="text-sm text-atelier-textMuted mt-2">
+                            Blending the relaxed coastal luxury of the Amalfi Coast and French Riviera with the classical heritage architecture of New Delhi's Lutyens estate and Mumbai's Art Deco quarters.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                        <div class="p-5 bg-atelier-cardAlt rounded-lg border border-atelier-border space-y-3">
+                            <h4 class="text-sm font-serif font-bold text-atelier-primary flex items-center space-x-2">
+                                <span class="text-atelier-accent">✦</span> <span>Target Persona: The Global Cosmopolitan Woman</span>
+                            </h4>
+                            <ul class="text-xs text-atelier-textMuted space-y-2 list-disc list-inside">
+                                <li><strong>Demographics:</strong> Urban executives, founders, creative leaders aged 25–50.</li>
+                                <li><strong>NRI Core:</strong> Residing in London, Dubai, New York, Singapore, and Toronto.</li>
+                                <li><strong>Purchase Triggers:</strong> Resort travel, high-tea engagements, festive gifting, international weddings.</li>
+                                <li><strong>Mindset:</strong> Rejects overt mass-luxury logos; values material provenance and architectural craft.</li>
+                            </ul>
+                        </div>
+                        <div class="p-5 bg-atelier-cardAlt rounded-lg border border-atelier-border space-y-3">
+                            <h4 class="text-sm font-serif font-bold text-atelier-primary flex items-center space-x-2">
+                                <span class="text-atelier-gold">✦</span> <span>Visual & Aspirational Anchor</span>
+                            </h4>
+                            <p class="text-xs text-atelier-textMuted leading-relaxed">
+                                Dappled sunlight through cane verandas, crisp white linen tailoring, structured silk resort dresses, exposed lime-plaster walls, and hand-finished leather accoutrements that age gracefully with time.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="board-slide4" class="board-pane hidden space-y-6">
+                <div class="bg-atelier-card p-8 rounded-lg border border-atelier-border shadow-sm space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-atelier-accent tracking-widest">Collection Lifecycle Tri-Tier Strategy</span>
+                        <h3 class="text-2xl font-serif font-bold text-atelier-primary mt-1">Portfolio Architecture & Revenue Lifecycle</h3>
+                        <p class="text-sm text-atelier-textMuted mt-2">
+                            To ensure inventory velocity and gross margin stability, the product mix is partitioned into three functional tiers.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-5 rounded-lg bg-atelier-cardAlt border border-atelier-border space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase text-atelier-primary">Permanent Core Line</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] bg-atelier-primary text-white font-bold">60% Revenue</span>
+                            </div>
+                            <p class="text-xs text-atelier-textMuted">
+                                Year-round availability. Classic cognac leather, espresso trims, and structured natural cane vanity boxes & daily satchels.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-lg bg-atelier-cardAlt border border-atelier-border space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase text-atelier-accent">Seasonal Resort Capsules</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] bg-atelier-accent text-white font-bold">30% Revenue</span>
+                            </div>
+                            <p class="text-xs text-atelier-textMuted">
+                                Bi-annual drops (Spring/Summer & High Summer). Trend-led colored leathers (olive, terracotta) and soft resort totes.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-lg bg-atelier-cardAlt border border-atelier-border space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase text-atelier-gold">Atelier Limited Editions</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] bg-atelier-gold text-atelier-primary font-bold">10% Revenue</span>
+                            </div>
+                            <p class="text-xs text-atelier-textMuted">
+                                Numbered, limited runs. Hand-carved teakwood frames, 24K gold flash hardware, and statement evening art pieces.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 4: PRODUCT SUB-SEGMENT MATRIX      -->
+        <!-- ========================================== -->
+        <section id="tab-products" class="tab-content hidden space-y-8">
+            <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm space-y-3">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-serif font-bold text-atelier-primary flex items-center space-x-2">
+                            <span class="text-atelier-gold">✦</span>
+                            <span>Product Sub-Segment Taxonomy Matrix</span>
+                        </h2>
+                        <p class="text-sm text-atelier-textMuted mt-1">
+                            Categorization derived from design reference analysis, balancing structural functionality with artisanal hand-weaving.
+                        </p>
+                    </div>
+                    <!-- Filter Buttons -->
+                    <div class="flex flex-wrap gap-1 text-xs font-semibold">
+                        <button onclick="filterProducts('all')" id="filter-all" class="prod-filter-btn px-3 py-1.5 rounded-sm bg-atelier-primary text-white">All Sub-Segments</button>
+                        <button onclick="filterProducts('vanity')" id="filter-vanity" class="prod-filter-btn px-3 py-1.5 rounded-sm bg-white text-atelier-primary border border-atelier-border">A: Vanity</button>
+                        <button onclick="filterProducts('satchel')" id="filter-satchel" class="prod-filter-btn px-3 py-1.5 rounded-sm bg-white text-atelier-primary border border-atelier-border">B: Satchels</button>
+                        <button onclick="filterProducts('tote')" id="filter-tote" class="prod-filter-btn px-3 py-1.5 rounded-sm bg-white text-atelier-primary border border-atelier-border">C: Resort Totes</button>
+                        <button onclick="filterProducts('clutch')" id="filter-clutch" class="prod-filter-btn px-3 py-1.5 rounded-sm bg-white text-atelier-primary border border-atelier-border">D: Clutches</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="productGrid">
+                
+                <!-- Sub-Segment A -->
+                <div class="prod-card vanity bg-atelier-card rounded-lg border border-atelier-border overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="px-2.5 py-1 rounded bg-atelier-gold/20 text-atelier-primary font-bold text-[10px] uppercase tracking-wider">Sub-Segment A</span>
+                            <span class="text-xs font-serif font-bold text-atelier-accent">₹34,999 – ₹44,999 ($420 – $540)</span>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-atelier-primary">Architectural Vanity Cases & Trunk Boxes</h3>
+                        <p class="text-xs text-atelier-textMuted leading-relaxed">
+                            Inspired by rigid trunk-making heritage. Features lightweight wooden composite box frames wrapped in smooth calfskin perimeter panels with tight micro-cane lattice insets.
+                        </p>
+                        <div class="space-y-2 pt-2 border-t border-atelier-border text-xs">
+                            <div class="flex justify-between"><span class="text-atelier-textMuted">Core Features:</span> <span class="font-medium text-atelier-primary">Turn-lock closure, structured top handle, corner piping</span></div>
+                            <div class="flex justify-between"><span class="text-atelier-textMuted">Target Occasion:</span> <span class="font-medium text-atelier-primary">High-tea, formal day events, destination luxury travel</span></div>
+                            <div class="flex justify-between"><span class="text-atelier-textMuted">Visual References:</span> <span class="font-medium text-atelier-accent">Images 3 & 10</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-Segment B -->
+                <div class="prod-card satchel bg-atelier-card rounded-lg border border-atelier-border overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="px-2.5 py-1 rounded bg-atelier-accent/20 text-atelier-accent font-bold text-[10px] uppercase tracking-wider">Sub-Segment B</span>
+                            <span class="text-xs font-serif font-bold text-atelier-accent">₹22,999 – ₹32,999 ($275 – $395)</span>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-atelier-primary">Sculptural Daily Satchels & Geometric Crossbodies</h3>
+                        <p class="text-xs text-atelier-textMuted leading-relaxed">
+                            The core volume driver. Utilizes asymmetric calfskin harness overlays that cage micro-woven natural fiber bodies, offering hands-free versatility for urban commuting.
+                        </p>
+                        <div class="space-y-2 pt-2 border-t border-atelier-border text-xs">
+                            <div class="flex justify-between"><span class="text-atelier-textMuted">Core Features:</span> <span class="font-medium text-atelier-primary">Circular harness buckle, chain/leather crossbody strap</span></div>
+                            <div class="flex justify-between"><span class="text-atelier-textMuted">Target Occasion:</span> <span class="font-medium text-atelier-primary">Executive work, gallery openings, urban dining</span></div>
+                            <div class="flex justify-between"><span class="text-atelier-textMuted">Visual References:</span> <span class="font-medium text-atelier-accent">Images 2, 7 & 9</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-Segment C -->
+                <div class="prod-card tote bg-atelier-card rounded-lg border border-atelier-border overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="px-2.5 py-1 rounded bg-atelier-sand text-atelier-primary font-bold text-[10px] uppercase tracking-wider">Sub-Segment C</span>
+                            <span class="text-xs font-serif font-bold text-atelier-accent">₹42,999 – ₹49,999 ($520 – $600)</span>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-atelier-primary">Resort Totes & Organic East-West Carriers</h3>
+                        <p class="text-xs text-atelier-textMuted leading-relaxed">
+                            Addresses the high-volume tote market (>40% of global bag sales). High-capacity semi-circular proportions blending heavy-gauge cane with saddle-leather handles and interior canvas pouches.
+                        </p>
+                        <div class="space-y-2 pt-2 border-t border-atelier-border text-xs">
+                            <div class="flex justify-between"><span class="text-atelier-textMuted">Core Features:</span> <span class="font-medium text-atelier-primary">Split-cane arc handles, drop-in linen pouch, tassel cinch cords</span></div>
+                            <div class="flex justify-between"><span class="text-atelier-textMuted">Target Occasion:</span> <span class="font-medium text-atelier-primary">Resort getaways, weekend leisure, coastal travel</span></div>
+                            <div class="flex justify-between"><span class="text-atelier-textMuted">Visual References:</span> <span class="font-medium text-atelier-accent">Images 4, 6 & 8</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-Segment D -->
+                <div class="prod-card clutch bg-atelier-card rounded-lg border border-atelier-border overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="px-2.5 py-1 rounded bg-atelier-primary text-white font-bold text-[10px] uppercase tracking-wider">Sub-Segment D</span>
+                            <span class="text-xs font-serif font-bold text-atelier-accent">₹14,999 – ₹19,999 ($180 – $240)</span>
+                        </div>
+                        <h3 class="text-xl font-serif font-bold text-atelier-primary">Artisanal Evening Clutches & Buckets</h3>
+                        <p class="text-xs text-atelier-textMuted leading-relaxed">
+                            Entry-tier trial generator. Organic wave-contoured clutches and cylindrical bucket frames in burnished chestnut leather with interior silk drawstrings for black-tie galas.
+                        </p>
+                        <div class="space-y-2 pt-2 border-t border-atelier-border text-xs">
+                            <div class="flex justify-between"><span class="text-atelier-textMuted">Core Features:</span> <span class="font-medium text-atelier-primary">Integrated wristlet, wave cane frame, magnetic snap lock</span></div>
+                            <div class="flex justify-between"><span class="text-atelier-textMuted">Target Occasion:</span> <span class="font-medium text-atelier-primary">Festive soirees, cocktail dinners, destination weddings</span></div>
+                            <div class="flex justify-between"><span class="text-atelier-textMuted">Visual References:</span> <span class="font-medium text-atelier-accent">Images 1 & 5</span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 5: PRICING & UNIT ECONOMICS        -->
+        <!-- ========================================== -->
+        <section id="tab-pricing" class="tab-content hidden space-y-8">
+            <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm space-y-3">
+                <h2 class="text-2xl font-serif font-bold text-atelier-primary flex items-center space-x-2">
+                    <span class="text-atelier-accent">❖</span>
+                    <span>Competitor Benchmarking & Unit Economics</span>
+                </h2>
+                <p class="text-sm text-atelier-textMuted leading-relaxed">
+                    Analyzing competitive market positioning against global luxury houses and domestic Indian brands. This section also breaks down unit economics per ₹100 of retail revenue to demonstrate a gross margin target of 72.0%.
+                </p>
+            </div>
+
+            <!-- Pricing Comparison Chart & Matrix -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Competitor Chart -->
+                <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-serif font-bold text-atelier-primary">Retail Price Spectrum Comparison (INR)</h3>
+                            <span class="text-xs text-atelier-accent font-semibold">Brand Spectrum</span>
+                        </div>
+                        <p class="text-xs text-atelier-textMuted mb-4">
+                            Identifying the "White Space" opportunity between domestic premium brands (₹14k–₹32k) and global luxury houses (₹1.6L+).
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="chartCompetitorPricing"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-atelier-border text-xs text-atelier-textMuted">
+                        Target Brand sweet spot: <strong>₹14,999 – ₹49,999 ($180 – $600)</strong>
+                    </div>
+                </div>
+
+                <!-- Unit Economics Breakdown Card -->
+                <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-serif font-bold text-atelier-primary">Unit Economics per ₹100 Retail Revenue</h3>
+                            <span class="text-xs text-atelier-gold font-semibold">Cost Breakdown</span>
+                        </div>
+                        <div class="space-y-3 text-xs">
+                            <div class="flex justify-between items-center p-2 rounded bg-atelier-sand/50">
+                                <span class="font-semibold text-atelier-primary">Landed COGS (Materials & Craft Labor)</span>
+                                <span class="font-serif font-bold text-atelier-accent">28.0% – 30.0%</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 rounded bg-atelier-gold/15">
+                                <span class="font-bold text-atelier-primary">Target Gross Profit Margin</span>
+                                <span class="font-serif font-bold text-atelier-primary">70.0% – 72.0%</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 rounded bg-atelier-cardAlt">
+                                <span class="text-atelier-textMuted">Performance Marketing & CAC</span>
+                                <span class="font-medium text-atelier-primary">16.0% – 18.0%</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 rounded bg-atelier-cardAlt">
+                                <span class="text-atelier-textMuted">Packaging, Freight & Fulfillment</span>
+                                <span class="font-medium text-atelier-primary">6.0% – 8.0%</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 rounded bg-atelier-cardAlt">
+                                <span class="text-atelier-textMuted">Corporate Overheads & Design</span>
+                                <span class="font-medium text-atelier-primary">10.0% – 12.0%</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 rounded bg-atelier-primary text-white">
+                                <span class="font-bold">Operating Net EBITDA Margin</span>
+                                <span class="font-serif font-bold text-atelier-gold">18.0% – 22.0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-atelier-textMuted mt-4 italic">
+                        *Matches operating margin benchmarks established by Rare Rabbit (19% EBITDA margin).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Competitive Matrix Table -->
+            <div class="bg-atelier-card rounded-lg border border-atelier-border shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-atelier-border">
+                    <h3 class="text-lg font-serif font-bold text-atelier-primary">Competitive Benchmarking Matrix</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-atelier-primary">
+                        <thead class="bg-atelier-sand/60 font-semibold uppercase tracking-wider border-b border-atelier-border">
+                            <tr>
+                                <th class="p-4">Brand Name</th>
+                                <th class="p-4">Origin / Segment</th>
+                                <th class="p-4">Signature Style</th>
+                                <th class="p-4">Price Point (INR)</th>
+                                <th class="p-4">Price Point (USD)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-atelier-border">
+                            <tr>
+                                <td class="p-4 font-bold">Prada</td>
+                                <td class="p-4">Global Ultra-Luxury</td>
+                                <td class="p-4">Triangle Raffia Tote / Basket</td>
+                                <td class="p-4">₹1,60,000 – ₹2,80,000</td>
+                                <td class="p-4">$1,900 – $3,300</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold">Loewe</td>
+                                <td class="p-4">Global Luxury</td>
+                                <td class="p-4">Anagram Basket / Woven Tote</td>
+                                <td class="p-4">₹55,000 – ₹1,45,000</td>
+                                <td class="p-4">$650 – $1,750</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold">Polène Paris</td>
+                                <td class="p-4">Accessible Luxury</td>
+                                <td class="p-4">Sculptural Leather / Woven Edition</td>
+                                <td class="p-4">₹38,000 – ₹58,000</td>
+                                <td class="p-4">$450 – $700</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold">Nappa Dori</td>
+                                <td class="p-4">Indian Heritage</td>
+                                <td class="p-4">Handcrafted Leather Satchels</td>
+                                <td class="p-4">₹14,000 – ₹32,000</td>
+                                <td class="p-4">$170 – $385</td>
+                            </tr>
+                            <tr class="bg-atelier-gold/15 font-bold">
+                                <td class="p-4 text-atelier-primary">THE MODERN ATELIER</td>
+                                <td class="p-4 text-atelier-accent">Indian-to-Global Independent</td>
+                                <td class="p-4 text-atelier-primary">Woven Fiber & Calfskin Hybrid</td>
+                                <td class="p-4 text-atelier-accent">₹14,999 – ₹49,999</td>
+                                <td class="p-4 text-atelier-accent">$180 – $600</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 6: SUPPLY CHAIN & CLUSTERS         -->
+        <!-- ========================================== -->
+        <section id="tab-supplychain" class="tab-content hidden space-y-8">
+            <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm space-y-3">
+                <h2 class="text-2xl font-serif font-bold text-atelier-primary flex items-center space-x-2">
+                    <span class="text-atelier-gold">✦</span>
+                    <span>Supply Chain Infrastructure & Manufacturing Clusters</span>
+                </h2>
+                <p class="text-sm text-atelier-textMuted leading-relaxed">
+                    India accounts for a massive portion of global finished leather exports for brands like Coach, Tory Burch, and Zara. By sourcing directly from primary manufacturing hubs, the brand secures European material standards while eliminating middleman margins.
+                </p>
+            </div>
+
+            <!-- Regional Sourcing Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Cluster 1: Tamil Nadu -->
+                <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm space-y-4 border-t-4 border-t-atelier-accent">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-atelier-accent">Primary Hide Hub</span>
+                            <h3 class="text-lg font-serif font-bold text-atelier-primary">Tamil Nadu Leather Belt</h3>
+                            <p class="text-xs text-atelier-textMuted">Ambur, Ranipet, Vaniyambadi & Chennai</p>
+                        </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] bg-atelier-accent/15 text-atelier-accent font-bold">LWG Gold Certified</span>
+                    </div>
+                    <p class="text-xs text-atelier-textMuted leading-relaxed">
+                        Supplies 45%–60% of India's leather export capacity. Partners with tanneries using chrome-free vegetable tanning, Zero Liquid Discharge (ZLD), and RO water treatment compliant with EU REACH standards.
+                    </p>
+                    <div class="text-[11px] font-semibold text-atelier-primary pt-2 border-t border-atelier-border">
+                        Specialty: Bovine full-grain calfskin leather & precision splitting.
+                    </div>
+                </div>
+
+                <!-- Cluster 2: Assam & Tripura -->
+                <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm space-y-4 border-t-4 border-t-atelier-gold">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-atelier-gold">Cane & Craft Hub</span>
+                            <h3 class="text-lg font-serif font-bold text-atelier-primary">Assam & Tripura Cooperatives</h3>
+                            <p class="text-xs text-atelier-textMuted">Guwahati, Silchar & Agartala</p>
+                        </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] bg-atelier-gold/20 text-atelier-primary font-bold">Fair Trade Co-Ops</span>
+                    </div>
+                    <p class="text-xs text-atelier-textMuted leading-relaxed">
+                        Generational expertise in splitting natural cane into micro-strips under 1.5mm. Produces uniform lattice sheets for box-trunk and satchel insertions. Madagascar raffia is dyed with non-toxic AZO-free dyes.
+                    </p>
+                    <div class="text-[11px] font-semibold text-atelier-primary pt-2 border-t border-atelier-border">
+                        Specialty: Micro-cane lattice weaving & natural fiber treating.
+                    </div>
+                </div>
+
+                <!-- Cluster 3: West Bengal -->
+                <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm space-y-4 border-t-4 border-t-atelier-primary">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-atelier-primary">Lining & Soft Leather Hub</span>
+                            <h3 class="text-lg font-serif font-bold text-atelier-primary">West Bengal Leather Complex</h3>
+                            <p class="text-xs text-atelier-textMuted">Bantala & Kolkata</p>
+                        </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] bg-atelier-sand text-atelier-primary font-bold">ISO 9001 Certified</span>
+                    </div>
+                    <p class="text-xs text-atelier-textMuted leading-relaxed">
+                        Provides supple goat and lambskin linings, internal gussets, and hand-stitched detailing work. High export compliance and precision stitching standards.
+                    </p>
+                    <div class="text-[11px] font-semibold text-atelier-primary pt-2 border-t border-atelier-border">
+                        Specialty: Soft goat/lambskin lining hides & fine edge-stitching.
+                    </div>
+                </div>
+
+                <!-- Cluster 4: Moradabad & Puducherry -->
+                <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm space-y-4 border-t-4 border-t-atelier-accent">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-atelier-accent">Custom Hardware Ateliers</span>
+                            <h3 class="text-lg font-serif font-bold text-atelier-primary">Moradabad & Puducherry Ateliers</h3>
+                            <p class="text-xs text-atelier-textMuted">Uttar Pradesh & Puducherry</p>
+                        </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] bg-atelier-accent/10 text-atelier-accent font-bold">Anti-Tarnish Lacquer</span>
+                    </div>
+                    <p class="text-xs text-atelier-textMuted leading-relaxed">
+                        Lost-wax brass casting, custom turn-locks, strap buckles, and brand emblems with multi-layer 24K gold flash electroplating. Zippers standardized on YKK Excella series lines.
+                    </p>
+                    <div class="text-[11px] font-semibold text-atelier-primary pt-2 border-t border-atelier-border">
+                        Specialty: 24K gold electroplated lock hardware & brass casting.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 7: FINANCIAL PRO FORMA & DECK      -->
+        <!-- ========================================== -->
+        <section id="tab-financials" class="tab-content hidden space-y-8">
+            <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm space-y-3">
+                <h2 class="text-2xl font-serif font-bold text-atelier-primary flex items-center space-x-2">
+                    <span class="text-atelier-accent">❖</span>
+                    <span>5-Year Financial Pro Forma & Investor Pitch Deck</span>
+                </h2>
+                <p class="text-sm text-atelier-textMuted leading-relaxed">
+                    Financial projections scaling from ₹18.0 Cr (Year 1) to ₹415.0 Cr Net Revenue (Year 5) at 36.0% EBITDA margin, supported by a $5.0M capital deployment model and 14-slide investment presentation structure.
+                </p>
+            </div>
+
+            <!-- Charts Grid: Pro Forma & Capital Allocation -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Financial Growth Chart -->
+                <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-serif font-bold text-atelier-primary">5-Year Revenue & EBITDA Trajectory (₹ Crores)</h3>
+                            <span class="text-xs text-atelier-accent font-semibold">Pro Forma</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chartFinancialTrajectory"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-atelier-border text-xs text-atelier-textMuted flex justify-between">
+                        <span>Year 1 Net Rev: <strong>₹18.0 Cr</strong></span>
+                        <span>Year 5 Net Rev: <strong>₹415.0 Cr</strong></span>
+                    </div>
+                </div>
+
+                <!-- Capital Deployment Chart -->
+                <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-serif font-bold text-atelier-primary">$5.0M Capital Allocation Deployment</h3>
+                            <span class="text-xs text-atelier-gold font-semibold">₹41.5 Cr Round</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chartCapitalAllocation"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-atelier-border text-xs text-atelier-textMuted flex justify-between">
+                        <span>Offline EBO CAPEX: <strong>40%</strong></span>
+                        <span>Supply Chain & Tech: <strong>45%</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 14-Slide Interactive Deck Explorer -->
+            <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-atelier-gold tracking-widest">Investment Committee Deck</span>
+                        <h3 class="text-lg font-serif font-bold text-atelier-primary">14-Slide Investor Presentation Deck Structure</h3>
+                    </div>
+                    <span class="text-xs text-atelier-accent font-semibold">Click any slide to review strategic focus</span>
+                </div>
+
+                <!-- Slide Selector Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
+                    <button onclick="showDeckSlide(1)" id="slide-btn-1" class="deck-slide-btn p-2 text-center rounded border border-atelier-border bg-atelier-primary text-white text-xs font-bold">Slide 1</button>
+                    <button onclick="showDeckSlide(2)" id="slide-btn-2" class="deck-slide-btn p-2 text-center rounded border border-atelier-border bg-white text-atelier-primary text-xs font-bold">Slide 2</button>
+                    <button onclick="showDeckSlide(3)" id="slide-btn-3" class="deck-slide-btn p-2 text-center rounded border border-atelier-border bg-white text-atelier-primary text-xs font-bold">Slide 3</button>
+                    <button onclick="showDeckSlide(4)" id="slide-btn-4" class="deck-slide-btn p-2 text-center rounded border border-atelier-border bg-white text-atelier-primary text-xs font-bold">Slide 4</button>
+                    <button onclick="showDeckSlide(5)" id="slide-btn-5" class="deck-slide-btn p-2 text-center rounded border border-atelier-border bg-white text-atelier-primary text-xs font-bold">Slide 5</button>
+                    <button onclick="showDeckSlide(6)" id="slide-btn-6" class="deck-slide-btn p-2 text-center rounded border border-atelier-border bg-white text-atelier-primary text-xs font-bold">Slide 6</button>
+                    <button onclick="showDeckSlide(7)" id="slide-btn-7" class="deck-slide-btn p-2 text-center rounded border border-atelier-border bg-white text-atelier-primary text-xs font-bold">Slide 7</button>
+                    <button onclick="showDeckSlide(8)" id="slide-btn-8" class="deck-slide-btn p-2 text-center rounded border border-atelier-border bg-white text-atelier-primary text-xs font-bold">Slide 8</button>
+                    <button onclick="showDeckSlide(9)" id="slide-btn-9" class="deck-slide-btn p-2 text-center rounded border border-atelier-border bg-white text-atelier-primary text-xs font-bold">Slide 9</button>
+                    <button onclick="showDeckSlide(10)" id="slide-btn-10" class="deck-slide-btn p-2 text-center rounded border border-atelier-border bg-white text-atelier-primary text-xs font-bold">Slide 10</button>
+                    <button onclick="showDeckSlide(11)" id="slide-btn-11" class="deck-slide-btn p-2 text-center rounded border border-atelier-border bg-white text-atelier-primary text-xs font-bold">Slide 11</button>
+                    <button onclick="showDeckSlide(12)" id="slide-btn-12" class="deck-slide-btn p-2 text-center rounded border border-atelier-border bg-white text-atelier-primary text-xs font-bold">Slide 12</button>
+                    <button onclick="showDeckSlide(13)" id="slide-btn-13" class="deck-slide-btn p-2 text-center rounded border border-atelier-border bg-white text-atelier-primary text-xs font-bold">Slide 13</button>
+                    <button onclick="showDeckSlide(14)" id="slide-btn-14" class="deck-slide-btn p-2 text-center rounded border border-atelier-border bg-white text-atelier-primary text-xs font-bold">Slide 14</button>
+                </div>
+
+                <!-- Slide Detail Display Box -->
+                <div id="deckSlideContent" class="p-6 bg-atelier-cardAlt rounded-lg border border-atelier-border space-y-3">
+                    <!-- Populated dynamically via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Execution Roadmap Timeline -->
+            <div class="bg-atelier-card p-6 rounded-lg border border-atelier-border shadow-sm space-y-6">
+                <div>
+                    <span class="text-xs font-bold uppercase text-atelier-accent tracking-widest">36-Month Strategic Horizon</span>
+                    <h3 class="text-lg font-serif font-bold text-atelier-primary">Phased Strategic Execution Roadmap</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-5 rounded-lg bg-atelier-cardAlt border-l-4 border-l-atelier-primary space-y-2">
+                        <span class="text-xs font-bold text-atelier-accent uppercase">Phase 1 (Months 0–6)</span>
+                        <h4 class="text-sm font-serif font-bold text-atelier-primary">Foundation & Supply Lock-In</h4>
+                        <p class="text-xs text-atelier-textMuted leading-relaxed">
+                            Formalize LWG Gold tannery contracts in Ambur, prototype products, build D2C headless e-commerce app, and complete initial batch sampling.
+                        </p>
+                    </div>
+                    <div class="p-5 rounded-lg bg-atelier-cardAlt border-l-4 border-l-atelier-gold space-y-2">
+                        <span class="text-xs font-bold text-atelier-gold uppercase">Phase 2 (Months 6–18)</span>
+                        <h4 class="text-sm font-serif font-bold text-atelier-primary">Launch & Flagship Retail</h4>
+                        <p class="text-xs text-atelier-textMuted leading-relaxed">
+                            Public drop launch, opening 3 flagship EBOs (Jio World Drive Mumbai, DLF Emporio Delhi, UB City Bengaluru), and cross-border GCC shipping.
+                        </p>
+                    </div>
+                    <div class="p-5 rounded-lg bg-atelier-cardAlt border-l-4 border-l-atelier-accent space-y-2">
+                        <span class="text-xs font-bold text-atelier-accent uppercase">Phase 3 (Months 18–36)</span>
+                        <h4 class="text-sm font-serif font-bold text-atelier-primary">Omnichannel & Category Scale</h4>
+                        <p class="text-xs text-atelier-textMuted leading-relaxed">
+                            Expand EBO network to 25 stores across India/Dubai, introduce small leather goods (SLGs) & belts, and initiate Series B at ₹800Cr+ valuation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-atelier-primary text-atelier-sand py-8 border-t border-atelier-border mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+            <div class="flex items-center space-x-2">
+                <span class="text-atelier-gold text-lg">✦</span>
+                <span class="font-serif font-bold uppercase tracking-widest text-white">MAISON ATELIER INDIA</span>
+            </div>
+            <p class="text-atelier-sand/70">
+                Confidential Investment Proposal & Business Plan Strategy. Independent Luxury House Concept.
+            </p>
+            <div class="text-atelier-gold font-medium">
+                Target Raise: $5.0M USD (₹41.5 Cr)
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic & Charting Integration -->
+    <script>
+        // Global State & Tab Switcher Logic
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('block'));
+
+            // Show selected tab content
+            const activeTab = document.getElementById('tab-' + tabId);
+            if (activeTab) {
+                activeTab.classList.remove('hidden');
+                activeTab.classList.add('block');
+            }
+
+            // Reset navigation button states
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-atelier-accent', 'font-bold', 'border-b-2', 'border-atelier-accent');
+                btn.classList.add('text-atelier-textMuted');
+            });
+
+            // Highlight active button
+            const activeNavBtn = document.getElementById('nav-' + tabId);
+            if (activeNavBtn) {
+                activeNavBtn.classList.add('text-atelier-accent', 'font-bold', 'border-b-2', 'border-atelier-accent');
+                activeNavBtn.classList.remove('text-atelier-textMuted');
+            }
+
+            // Trigger chart resize on tab reveal to prevent zero-width canvas rendering
+            window.dispatchEvent(new Event('resize'));
+        }
+
+        // Concept Boards Sub-Tab Switcher
+        function switchConceptBoard(slideId) {
+            document.querySelectorAll('.board-pane').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.board-pane').forEach(el => el.classList.remove('block'));
+
+            const activePane = document.getElementById('board-' + slideId);
+            if (activePane) {
+                activePane.classList.remove('hidden');
+                activePane.classList.add('block');
+            }
+
+            document.querySelectorAll('.board-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-atelier-primary', 'text-white');
+                btn.classList.add('bg-white', 'text-atelier-primary');
+            });
+
+            const activeBtn = document.getElementById('board-btn-' + slideId);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-atelier-primary', 'text-white');
+                activeBtn.classList.remove('bg-white', 'text-atelier-primary');
+            }
+        }
+
+        // Product Category Filter Logic
+        function filterProducts(category) {
+            const cards = document.querySelectorAll('.prod-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.querySelectorAll('.prod-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-atelier-primary', 'text-white');
+                btn.classList.add('bg-white', 'text-atelier-primary');
+            });
+
+            const activeBtn = document.getElementById('filter-' + category);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-atelier-primary', 'text-white');
+                activeBtn.classList.remove('bg-white', 'text-atelier-primary');
+            }
+        }
+
+        // 14-Slide Deck Content Data Store
+        const deckSlidesData = {
+            1: { title: "Slide 1: Executive Summary & Investment Thesis", content: "Presents the overarching thesis: building India’s first export-ready luxury accessory house targeting high-net-worth NRIs and urban domestic professionals. Highlighting TAM $35.8B, SOM $50M ARR by Year 5 with a 72% gross margin profile." },
+            2: { title: "Slide 2: Macro Industry Market Universe", content: "Analyzes global and Indian market data. Global handbag universe reaching $86.9B, Indian luxury market growing to $3.0B at 6.21% CAGR. Validated by Rare Rabbit's ₹637 Cr revenue and 19% EBITDA margin." },
+            3: { title: "Slide 3: Brand Identity & Strategic Positioning", content: "Establishes 'The Modern Atelier'—positioned as the Indian equivalent to Prada and Polène. White-space gap analysis between domestic mass-premium (Hidesign) and European ultra-luxury." },
+            4: { title: "Slide 4: Product Portfolio & Sub-Segments", content: "Details the 4 visual bag categories: Architectural Vanity Cases, Sculptural Daily Satchels, Resort Totes, and Artisanal Evening Clutches across a tri-tiered lifecycle model (Permanent, Seasonal, Limited)." },
+            5: { title: "Slide 5: Supply Chain Infrastructure & Moat", content: "Backward-integrated supply chain: LWG Gold-certified tanneries in Tamil Nadu, direct cane cooperatives in Assam, and 24K gold plated brass casting in Moradabad." },
+            6: { title: "Slide 6: Target Consumer Persona & NRI Strategy", content: "Profiling high-net-worth NRIs in Dubai, London, New York, and Singapore alongside urban Indian executives. Focus on resort travel, festive gifting, and high LTV retention." },
+            7: { title: "Slide 7: Go-To-Market & Omnichannel Mix", content: "Dual distribution: D2C mobile app (60% volume) combined with 25 selective flagship EBOs in premier luxury malls (Jio World Drive, DLF Emporio, UB City)." },
+            8: { title: "Slide 8: Unit Economics & Pricing Architecture", content: "Pricing tier breakdown (₹14.9k to ₹49.9k). Landed COGS capped at 28-30%, delivering a 72% gross margin and 18-22% initial EBITDA margin." },
+            9: { title: "Slide 9: 5-Year Pro Forma Financial Trajectory", content: "Pro forma financial projections scaling net revenue from ₹18.0 Cr (Year 1) to ₹415.0 Cr (Year 5) with EBITDA reaching ₹149.4 Cr (36% margin)." },
+            10: { title: "Slide 10: Valuation Benchmarks & EV Multiples", content: "Valuation benchmark analysis using Snitch (4.8x EV/Revenue) and Rare Rabbit transaction multiples for Series A/B trajectory." },
+            11: { title: "Slide 11: Capital Allocation & Deployment", content: "Deployment plan for $5.0M round: 40% Offline Retail EBO CAPEX, 25% Supply Chain Working Capital, 20% D2C Tech, and 15% Brand Marketing." },
+            12: { title: "Slide 12: Executive Leadership & Governance", content: "Founder backgrounds across luxury product design, leather supply chain operations, digital growth marketing, and advisory board structure." },
+            13: { title: "Slide 13: Operational Risk Matrix & Mitigation", content: "Raw material hide price hedging, REACH compliance protocols, ZLD environmental standards, and localized cross-border fulfillment." },
+            14: { title: "Slide 14: Investor Exit Pathways & Horizon", content: "Clear 5-7 year liquidity horizons: Strategic M&A acquisition by international luxury conglomerates (LVMH, Kering) or domestic consolidators (Reliance Brands, ABFRL) and secondary buyouts." }
+        };
+
+        function showDeckSlide(slideNum) {
+            const data = deckSlidesData[slideNum];
+            if (data) {
+                document.getElementById('deckSlideContent').innerHTML = `
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-atelier-accent text-white uppercase">Slide ${slideNum} View</span>
+                            <h4 class="text-base font-serif font-bold text-atelier-primary">${data.title}</h4>
+                        </div>
+                        <p class="text-xs text-atelier-textMuted leading-relaxed">${data.content}</p>
+                    </div>
+                `;
+            }
+
+            document.querySelectorAll('.deck-slide-btn').forEach(btn => {
+                btn.classList.remove('bg-atelier-primary', 'text-white');
+                btn.classList.add('bg-white', 'text-atelier-primary');
+            });
+
+            const activeBtn = document.getElementById('slide-btn-' + slideNum);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-atelier-primary', 'text-white');
+                activeBtn.classList.remove('bg-white', 'text-atelier-primary');
+            }
+        }
+
+        // Initialize Chart.js Visualizations
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Render Initial Slide
+            showDeckSlide(1);
+
+            // Chart 1: Market Expansion Trajectory (Line + Bar Chart)
+            const ctxTrajectory = document.getElementById('chartMarketTrajectory').getContext('2d');
+            new Chart(ctxTrajectory, {
+                type: 'bar',
+                data: {
+                    labels: ['2025 Baseline', '2028 Projected', '2031 Projected', '2034 Forecast'],
+                    datasets: [
+                        {
+                            label: 'Global Luxury Handbags ($B)',
+                            data: [35.83, 42.80, 51.10, 60.42],
+                            backgroundColor: '#2C221E',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'India Luxury Handbags ($B)',
+                            data: [1.73, 2.08, 2.50, 3.00],
+                            backgroundColor: '#A65B32',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) { return context.dataset.label + ': $' + context.raw + 'B'; }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#E8E1D7' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Chart 2: Regional Share Doughnut Chart
+            const ctxRegional = document.getElementById('chartRegionalShare').getContext('2d');
+            new Chart(ctxRegional, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Asia-Pacific (APAC)', 'Europe', 'North America', 'Rest of World'],
+                    datasets: [{
+                        data: [38.5, 34.2, 20.1, 7.2],
+                        backgroundColor: ['#A65B32', '#2C221E', '#C5A059', '#EFE8DC'],
+                        borderWidth: 2,
+                        borderColor: '#FFFFFF'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // Chart 3: Competitor Pricing Horizontal Bar
+            const ctxCompetitor = document.getElementById('chartCompetitorPricing').getContext('2d');
+            new Chart(ctxCompetitor, {
+                type: 'bar',
+                indexAxis: 'y',
+                data: {
+                    labels: ['Prada', 'Loewe', 'Polène Paris', 'THE MODERN ATELIER', 'Nappa Dori', 'Rare Rabbit'],
+                    datasets: [{
+                        label: 'Price Range High (₹)',
+                        data: [280000, 145000, 58000, 49999, 32000, 14999],
+                        backgroundColor: ['#2C221E', '#2C221E', '#C5A059', '#A65B32', '#2C221E', '#2C221E'],
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) { return 'Max Retail: ₹' + context.raw.toLocaleString('en-IN'); }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { grid: { color: '#E8E1D7' } },
+                        y: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Chart 4: Financial Trajectory Trend
+            const ctxFinancial = document.getElementById('chartFinancialTrajectory').getContext('2d');
+            new Chart(ctxFinancial, {
+                type: 'line',
+                data: {
+                    labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
+                    datasets: [
+                        {
+                            label: 'Net Revenue (₹ Cr)',
+                            data: [18.0, 52.0, 130.0, 260.0, 415.0],
+                            borderColor: '#A65B32',
+                            backgroundColor: 'rgba(166, 91, 50, 0.1)',
+                            fill: true,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Operating Net EBITDA (₹ Cr)',
+                            data: [2.43, 12.48, 36.40, 84.50, 149.40],
+                            borderColor: '#2C221E',
+                            backgroundColor: 'transparent',
+                            borderDash: [5, 5],
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#E8E1D7' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Chart 5: Capital Allocation Donut
+            const ctxCapital = document.getElementById('chartCapitalAllocation').getContext('2d');
+            new Chart(ctxCapital, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Offline EBO Retail CAPEX', 'Supply Chain Working Capital', 'Digital Tech & App Engine', 'Brand Marketing & Talent'],
+                    datasets: [{
+                        data: [40, 25, 20, 15],
+                        backgroundColor: ['#2C221E', '#A65B32', '#C5A059', '#EFE8DC'],
+                        borderWidth: 2,
+                        borderColor: '#FFFFFF'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
